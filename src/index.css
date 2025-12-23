@@ -1,0 +1,283 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* NeuraPulse Medical Design System */
+    --background: 43 33% 90%;
+    --foreground: 213 32% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 213 32% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 32% 18%;
+
+    --primary: 197 55% 64%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 197 52% 54%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 43 25% 85%;
+    --muted-foreground: 213 20% 50%;
+
+    --accent: 197 55% 64%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 65% 67%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 213 20% 88%;
+    --input: 213 20% 88%;
+    --ring: 197 55% 64%;
+
+    --radius: 1rem;
+
+    /* Status Colors - Epilepsy Condition Levels */
+    --status-safe: 142 71% 45%;
+    --status-warning: 25 95% 53%;
+    --status-danger: 0 84% 60%;
+    
+    /* Condition Background Colors */
+    --condition-safe-bg: 142 71% 95%;
+    --condition-warning-bg: 25 95% 95%;
+    --condition-danger-bg: 0 84% 95%;
+
+    /* Custom tokens */
+    --card-shadow: 0 4px 24px -4px hsl(213 32% 18% / 0.08);
+    --card-shadow-hover: 0 8px 32px -4px hsl(213 32% 18% / 0.12);
+
+    /* Sidebar defaults */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 213 32% 12%;
+    --foreground: 43 33% 95%;
+
+    --card: 213 32% 16%;
+    --card-foreground: 43 33% 95%;
+
+    --popover: 213 32% 16%;
+    --popover-foreground: 43 33% 95%;
+
+    --primary: 197 55% 64%;
+    --primary-foreground: 213 32% 12%;
+
+    --secondary: 197 52% 54%;
+    --secondary-foreground: 213 32% 12%;
+
+    --muted: 213 25% 20%;
+    --muted-foreground: 213 20% 60%;
+
+    --accent: 197 55% 64%;
+    --accent-foreground: 213 32% 12%;
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 213 20% 25%;
+    --input: 213 20% 25%;
+    --ring: 197 55% 64%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+
+  /* Mobile app container */
+  .app-container {
+    @apply max-w-md mx-auto min-h-screen relative;
+  }
+}
+
+@layer components {
+  /* Pulse animation for live data */
+  @keyframes pulse-soft {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  @keyframes heartbeat {
+    0%, 100% {
+      transform: scale(1);
+    }
+    14% {
+      transform: scale(1.1);
+    }
+    28% {
+      transform: scale(1);
+    }
+    42% {
+      transform: scale(1.1);
+    }
+    56% {
+      transform: scale(1);
+    }
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 2s ease-in-out infinite;
+  }
+
+  .animate-heartbeat {
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+
+  /* Status indicator animations */
+  @keyframes status-pulse-safe {
+    0%, 100% {
+      box-shadow: 0 0 0 0 hsl(var(--status-safe) / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 8px hsl(var(--status-safe) / 0);
+    }
+  }
+
+  @keyframes status-pulse-warning {
+    0%, 100% {
+      box-shadow: 0 0 0 0 hsl(var(--status-warning) / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 10px hsl(var(--status-warning) / 0);
+    }
+  }
+
+  @keyframes status-pulse-danger {
+    0%, 100% {
+      box-shadow: 0 0 0 0 hsl(var(--status-danger) / 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 14px hsl(var(--status-danger) / 0);
+    }
+  }
+
+  @keyframes danger-flash {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  .status-indicator-safe {
+    @apply bg-[hsl(var(--status-safe))];
+    animation: status-pulse-safe 2s ease-in-out infinite;
+  }
+
+  .status-indicator-warning {
+    @apply bg-[hsl(var(--status-warning))];
+    animation: status-pulse-warning 1.2s ease-in-out infinite;
+  }
+
+  .status-indicator-danger {
+    @apply bg-[hsl(var(--status-danger))];
+    animation: status-pulse-danger 0.6s ease-in-out infinite;
+  }
+
+  /* Full-screen condition backgrounds */
+  .condition-safe {
+    @apply bg-[hsl(var(--condition-safe-bg))];
+    transition: background-color 0.5s ease-in-out;
+  }
+
+  .condition-warning {
+    @apply bg-[hsl(var(--condition-warning-bg))];
+    transition: background-color 0.5s ease-in-out;
+  }
+
+  .condition-danger {
+    @apply bg-[hsl(var(--condition-danger-bg))];
+    animation: danger-flash 1s ease-in-out infinite;
+  }
+
+  /* Card styles */
+  .vital-card {
+    @apply bg-card rounded-2xl p-4 shadow-[var(--card-shadow)] transition-all duration-300;
+  }
+
+  .vital-card:hover {
+    @apply shadow-[var(--card-shadow-hover)];
+  }
+
+  /* Navigation styles */
+  .nav-item {
+    @apply flex flex-col items-center justify-center gap-1 px-4 py-2 rounded-xl transition-all duration-200;
+  }
+
+  .nav-item-active {
+    @apply bg-primary/10 text-primary;
+  }
+
+  .nav-item-inactive {
+    @apply text-muted-foreground hover:text-foreground;
+  }
+}
+
+@layer utilities {
+  .text-status-safe {
+    color: hsl(var(--status-safe));
+  }
+
+  .text-status-warning {
+    color: hsl(var(--status-warning));
+  }
+
+  .text-status-danger {
+    color: hsl(var(--status-danger));
+  }
+
+  .bg-status-safe {
+    background-color: hsl(var(--status-safe));
+  }
+
+  .bg-status-warning {
+    background-color: hsl(var(--status-warning));
+  }
+
+  .bg-status-danger {
+    background-color: hsl(var(--status-danger));
+  }
+
+  .border-status-safe {
+    border-color: hsl(var(--status-safe));
+  }
+
+  .border-status-warning {
+    border-color: hsl(var(--status-warning));
+  }
+
+  .border-status-danger {
+    border-color: hsl(var(--status-danger));
+  }
+}
